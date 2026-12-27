@@ -27,7 +27,7 @@ public sealed class NegotiationEndpointTests(ApiFactory factory)
         var response = await PostAsync(client, "/api/event-proposals", new
         {
             locationId = location,
-            date = "2026-11-10",
+            date = Upcoming,
             startTime = "09:30",
             durationMinutes = 240,
             appointmentTypeIds = new[] { medical, fitting, induction },
@@ -50,7 +50,7 @@ public sealed class NegotiationEndpointTests(ApiFactory factory)
         var response = await PostAsync(client, "/api/event-proposals", new
         {
             locationId = location,
-            date = "2026-11-11",
+            date = Upcoming,
             startTime = "09:30",
             durationMinutes = 240,
             appointmentTypeIds = new[] { medical },
@@ -73,7 +73,7 @@ public sealed class NegotiationEndpointTests(ApiFactory factory)
         var body = await BodyAsync(await PostAsync(client, "/api/event-proposals", new
         {
             locationId = location,
-            date = "2026-11-13",
+            date = Upcoming,
             startTime = "09:30",
             durationMinutes = 240,
             appointmentTypeIds = new[] { medical },
@@ -224,7 +224,7 @@ public sealed class NegotiationEndpointTests(ApiFactory factory)
 
         var response = await PostAsync(client, "/api/event-proposals", new
         {
-            locationId = location, date = "2026-11-12", startTime = "09:30",
+            locationId = location, date = Upcoming, startTime = "09:30",
             durationMinutes = 240, appointmentTypeIds = new[] { type }, headcount = 8,
         });
 
@@ -323,7 +323,7 @@ public sealed class NegotiationEndpointTests(ApiFactory factory)
         var created = await BodyAsync(await PostAsync(proposer, "/api/event-proposals", new
         {
             locationId = location,
-            date = "2026-11-20",
+            date = Upcoming,
             startTime = "09:30",
             durationMinutes = 240,
             appointmentTypeIds = listed.ToArray(),
