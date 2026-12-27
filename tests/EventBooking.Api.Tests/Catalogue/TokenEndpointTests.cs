@@ -201,7 +201,7 @@ public sealed class TokenEndpointTests(ApiFactory factory)
     private async Task<string> GivenSupersededInviteTokenAsync()
     {
         var inviteId = await GivenPendingInviteAsync(
-            "TOK_SUP", expiresAt: Seeded.AddDays(7), options: []);
+            "TOK_SUP", expiresAt: DateTimeOffset.UtcNow.AddDays(7), options: []);
         await using var scoped = NewScope();
         var invite = await scoped.Context.Invites.SingleAsync(i => i.Id == inviteId);
         invite.MarkSuperseded();
@@ -224,7 +224,7 @@ public sealed class TokenEndpointTests(ApiFactory factory)
             location,
             locationIsActive: true,
             "Europe/London",
-            new EventWindow(new DateOnly(2026, 11, 26), new TimeOnly(9, 30), 240),
+            new EventWindow(Upcoming, new TimeOnly(9, 30), 240),
             ProposalFixture.Zones,
             Seeded.AddDays(-30),
             [new ProposableAppointmentType(type, "TF1", true, true)],
@@ -249,7 +249,7 @@ public sealed class TokenEndpointTests(ApiFactory factory)
         }
 
         var inviteId = await GivenPendingInviteAsync(
-            "TOK_FULL", Seeded.AddDays(7), [eventItem.Id], type, location);
+            "TOK_FULL", DateTimeOffset.UtcNow.AddDays(7), [eventItem.Id], type, location);
         return (Issue(inviteId), eventItem.Id);
     }
 

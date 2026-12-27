@@ -121,9 +121,11 @@ public sealed class EventEndpointTests(ApiFactory factory)
         var client = await CoordinatorAsync("U700205");
 
         var matching = await BodyAsync(await client.GetAsync(
-            $"/api/events?locationId={seeded.LocationId}&from=2026-11-01&to=2026-11-30&limit=50"));
+            $"/api/events?locationId={seeded.LocationId}" +
+            $"&from={Upcoming.AddDays(-10):yyyy-MM-dd}&to={Upcoming.AddDays(10):yyyy-MM-dd}&limit=50"));
         var missing = await BodyAsync(await client.GetAsync(
-            "/api/events?from=2027-01-01&to=2027-01-31&limit=50"));
+            $"/api/events?from={Upcoming.AddDays(365):yyyy-MM-dd}" +
+            $"&to={Upcoming.AddDays(395):yyyy-MM-dd}&limit=50"));
 
         Assert.Contains(
             matching.GetProperty("items").EnumerateArray(),
@@ -213,7 +215,7 @@ public sealed class EventEndpointTests(ApiFactory factory)
         var created = await BodyAsync(await PostAsync(proposer, "/api/event-proposals", new
         {
             locationId,
-            date = "2026-11-25",
+            date = Upcoming,
             startTime = "09:30",
             durationMinutes = 240,
             appointmentTypeIds = new[] { proposerType, secondType },
