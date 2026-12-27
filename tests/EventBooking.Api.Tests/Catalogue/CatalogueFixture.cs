@@ -23,6 +23,13 @@ public abstract class CatalogueSuite(ApiFactory factory)
     /// <summary>The instant every seeded row is stamped with.</summary>
     protected static readonly DateTimeOffset Seeded = new(2026, 9, 21, 9, 0, 0, TimeSpan.Zero);
 
+    /// <summary>
+    /// A date for events that must still be ahead. The host runs on the real clock and refuses
+    /// a window that has started, so a fixed date here stops working once it passes.
+    /// </summary>
+    protected static readonly DateOnly Upcoming =
+        DateOnly.FromDateTime(DateTime.UtcNow).AddDays(60);
+
     /// <summary>Gets the shared factory. Suites use this rather than their own parameter.</summary>
     protected ApiFactory Factory => factory;
 
