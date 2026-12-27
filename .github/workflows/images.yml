@@ -88,7 +88,7 @@ jobs:
       - name: Build self-contained migration bundle
         run: |
           dotnet restore EventBooking.sln
-          dotnet tool install --global dotnet-ef --version 10.0.0
+          dotnet tool install --global dotnet-ef --version 10.0.16
           mkdir -p artifacts
           dotnet ef migrations bundle \
             --project src/EventBooking.Infrastructure/EventBooking.Infrastructure.csproj \
